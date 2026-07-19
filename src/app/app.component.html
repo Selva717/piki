@@ -1,0 +1,44 @@
+<div class="container">
+  <h1 class="title">Hey cutie pig! do you know what day it is ??</h1>
+
+  <div class="cat-container">
+    <div class="sign-boad-container">
+      @if (!submited) {
+        <img src="assets/happy_cat.png" alt="Cartoon Cat" class="cat-image" />
+        <div class="sign-boad-inputfield">
+          <textarea [(ngModel)]="answer"></textarea>
+        </div>
+      }
+      @if (matchedResponse) {
+        <img
+          src="assets/wating_happy_cat.png"
+          alt="Cartoon Cat"
+          class="cat-image"
+        />
+      }
+      @if (wrongAnswer) {
+        <img
+          src="assets/waiting_sad_cat.png"
+          alt="Cartoon Cat"
+          class="cat-image"
+        />
+      }
+    </div>
+    <input
+      type="text"
+      [(ngModel)]="answer"
+      placeholder="Enter the answer here..."
+      class="signboard"
+    />
+  </div>
+  @if (respondMessage == "Correct! You remembered the special day ❤️") {
+    <div class="respond-msg">{{ respondMessage }}</div>
+    <div class="respond-msg">Where is my gift??</div>
+  } @else if (respondMessage) {
+    <div class="respond-msg">{{ respondMessage }}</div>
+  }
+  <div class="btn-container">
+    <button class="submit-btn" (click)="submitAnswer()">Submit</button>
+    <button class="retry-btn" (click)="reload()">Retry</button>
+  </div>
+</div>
