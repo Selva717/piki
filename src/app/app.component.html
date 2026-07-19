@@ -6,7 +6,10 @@
       @if (!submited) {
         <img src="assets/happy_cat.png" alt="Cartoon Cat" class="cat-image" />
         <div class="sign-boad-inputfield">
-          <textarea [(ngModel)]="answer"></textarea>
+          <textarea
+            [(ngModel)]="answer"
+            placeholder="Click here to respond.."
+          ></textarea>
         </div>
       }
       @if (matchedResponse) {
@@ -23,22 +26,47 @@
           class="cat-image"
         />
       }
+      @if (noSaid) {
+        <img src="assets/cat_crying.png" alt="Cartoon Cat" class="cat-image" />
+        <div class="sign-boad-inputfield">
+          <textarea
+            class="textarea-no-class"
+            [(ngModel)]="noSaidAns"
+            placeholder="Click here to respond.."
+          ></textarea>
+        </div>
+      }
     </div>
-    <input
-      type="text"
-      [(ngModel)]="answer"
-      placeholder="Enter the answer here..."
-      class="signboard"
-    />
+    @if (wrongAnswer) {
+      <input
+        type="text"
+        [(ngModel)]="answer"
+        placeholder="Enter the answer here..."
+        class="signboard"
+      />
+    }
   </div>
   @if (respondMessage == "Correct! You remembered the special day ❤️") {
     <div class="respond-msg">{{ respondMessage }}</div>
-    <div class="respond-msg">Where is my gift??</div>
+    <div class="respond-msg-break">
+      Where is my gift??<br />So you dont love me anymore
+    </div>
+
+    <div class="btn-container">
+      <button class="yes-btn" [class.dodge]="dodge" (click)="yesSubmited()">
+        Yes I do
+      </button>
+      <button class="no-btn" [class.blink]="blinkNo" (click)="noSubmited()">
+        No I dont
+      </button>
+    </div>
   } @else if (respondMessage) {
     <div class="respond-msg">{{ respondMessage }}</div>
   }
-  <div class="btn-container">
-    <button class="submit-btn" (click)="submitAnswer()">Submit</button>
-    <button class="retry-btn" (click)="reload()">Retry</button>
-  </div>
+  @if (!submited || wrongAnswer) {
+    <div class="btn-container">
+      <button class="submit-btn" (click)="submitAnswer()">Submit</button>
+      <button class="retry-btn" (click)="reload()">Retry</button>
+    </div>
+  }
 </div>
